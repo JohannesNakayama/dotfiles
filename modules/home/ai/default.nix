@@ -1,6 +1,7 @@
 {
   config,
   pkgs,
+  lib,
   ...
 }: let
   piNonoProfileName = "pi-custom";
@@ -9,7 +10,13 @@ in {
     packages = [
       pkgs.nono # sandbox for AI agents
       pkgs.opencode-claude-auth # connect opencode with claude
+      pkgs.nodejs # npm required for pi extension installs
     ];
+
+    # if ~/.npm doesn't exist (nono only grants paths that exist)
+    activation.createNpmDir = lib.hm.dag.entryAfter ["writeBoundary"] ''
+      run mkdir -p $VERBOSE_ARG ${config.home.homeDirectory}/.npm
+    '';
 
     # Link extra configuration
     file = {
