@@ -6,7 +6,7 @@
 }: {
   options.features.kubernetes = {
     enable = lib.mkEnableOption "Enable Kubernetes";
-    minikube.enable = lib.mkEnableOption "Enable minicube";
+    minikube.enable = lib.mkEnableOption "Enable minikube";
   };
 
   config = lib.mkMerge [
