@@ -1,6 +1,7 @@
 {
   config,
   pkgs,
+  lib,
   ...
 }: let
   dotfilesHome = "${config.home.homeDirectory}/dotfiles";
@@ -8,7 +9,7 @@ in {
   programs = {
     home-manager.enable = true;
 
-    zsh.initContent = ''
+    zsh.initContent = lib.mkBefore ''
       # Re-mount persistent Nix store after container restart
       if [ -d "$HOME/.local/share/nix" ] && ! mountpoint -q /nix; then
         sudo mkdir -p /nix
@@ -18,12 +19,17 @@ in {
       # Start nix-daemon if not running
       if [ -x /nix/var/nix/profiles/default/bin/nix-daemon ] && ! pgrep -x nix-daemon > /dev/null; then
         sudo /nix/var/nix/profiles/default/bin/nix-daemon >/tmp/nix-daemon.log 2>&1 &
+        for _ in $(seq 1 20); do
+          [ -S /nix/var/nix/daemon-socket/socket ] && break
+          sleep 0.1
+        done
       fi
 
       # Source Nix environment
       if [ -e '/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh' ]; then
         . '/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh'
       fi
+      export NIX_REMOTE=daemon
     '';
   };
 
