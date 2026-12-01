@@ -4,6 +4,7 @@
       clang
       cloc
       curl
+      ddgr
       file
       glow # display Github flavoured markdown in the terminal
       gnumake
