@@ -85,6 +85,9 @@ in {
         "${config.home.homeDirectory}/.claude"
         "/tmp/jiti"
       ];
+      read_file = [
+        "/etc/gitconfig"
+      ];
       write = [
         "/tmp/jiti"
         "${config.home.homeDirectory}/.npm"
