@@ -36,6 +36,16 @@ in {
         fi
         export NIX_REMOTE=daemon
 
+         # Start ssh-agent if not already running and persist its socket path
+        export SSH_AUTH_SOCK="$HOME/.ssh/ssh-auth-sock"
+        if ! ssh-add -l >/dev/null 2>&1; then
+          # Exit code 2 means cannot connect to agent (exit code 1 means running, just empty)
+          if [ $? -eq 2 ]; then
+            rm -f "$SSH_AUTH_SOCK"
+            eval "$(ssh-agent -a "$SSH_AUTH_SOCK" -s)" >/dev/null
+          fi
+        fi
+
         # Options
         unsetopt autocd
         setopt SHARE_HISTORY # share history between sessions
