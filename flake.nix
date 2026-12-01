@@ -104,5 +104,22 @@
         ];
       };
     };
+
+    homeConfigurations = {
+      "coder" = home-manager.lib.homeManagerConfiguration {
+        pkgs = import nixpkgs {
+          system = "x86_64-linux";
+          config.allowUnfree = true;
+        };
+
+        extraSpecialArgs = {inherit inputs;};
+
+        modules = [
+          ./users/coder/coder.nix
+          nix-index-database.homeModules.default
+          nixvim.homeModules.nixvim
+        ];
+      };
+    };
   };
 }
