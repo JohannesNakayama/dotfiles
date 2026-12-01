@@ -56,7 +56,7 @@ in {
       vd = "cd ${dotfilesHome} && v";
 
       # Listing things.
-      ls = "ls --group-directories-first --color=auto -tr";
+      ls = "ls --group-directories-first --color=auto";
       l = "ls -lh";
       ll = "ls -AlhF";
       la = "ls -A";
