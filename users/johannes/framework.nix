@@ -49,6 +49,15 @@ in {
     sessionVariables = {
       EDITOR = "nvim";
       THEME = "dark";
+
+      # GTK works better with fractional DPI scaling when GDK_SCALE is 1
+      GDK_SCALE = "1";
+      GDK_DPI_SCALE = "1";
+
+      # Qt scaling
+      QT_AUTO_SCREEN_SCALE_FACTOR = "1";
+      QT_ENABLE_HIGHDPI_SCALING = "1";
+      QT_SCALE_FACTOR = "1.5";
     };
 
     shellAliases = {
@@ -73,7 +82,7 @@ in {
       # nrs = "sudo nixos-rebuild switch --flake /etc/nixos";
       # nfu = "nix flake update --flake /etc/nixos";
       # nur = "nfu && nrs";
-      switch = "sudo nixos-rebuild switch --flake ${dotfilesHome}";
+      switch = "sudo nixos-rebuild switch --flake ${dotfilesHome}#framework";
       # nixup =
       #   # bash
       #   ''
@@ -116,6 +125,17 @@ in {
     "d /home/johannes/state/music 0755 johannes users -"
     "d /home/johannes/state/notes 0755 johannes users -"
   ];
+
+  # HiDPI / Font Scaling Configuration
+  xresources.properties = {
+    "Xft.dpi" = 144; # 144 DPI = 150% scaling (144 / 96 = 1.5)
+    "Xft.autohint" = 0;
+    "Xft.lcdfilter" = "lcddefault";
+    "Xft.hintstyle" = "hintslight";
+    "Xft.hinting" = 1;
+    "Xft.antialias" = 1;
+    "Xft.rgba" = "rgb";
+  };
 
   # This value determines the Home Manager release that your
   # configuration is compatible with. This helps avoid breakage

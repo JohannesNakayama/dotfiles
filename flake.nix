@@ -39,10 +39,6 @@
           # Apply hardware optimizations.
           nixos-hardware.nixosModules.framework-amd-ai-300-series
 
-          # nixos-hardware.nixosModules.common-cpu-intel
-          # nixos-hardware.nixosModules.common-gpu-intel
-          # nixos-hardware.nixosModules.common-pc-ssd
-
           # Load home manager module.
           home-manager.nixosModules.home-manager
 
@@ -60,6 +56,45 @@
               users.johannes = {
                 imports = [
                   ./users/johannes/framework.nix
+                  nix-index-database.homeModules.default
+                  nixvim.homeModules.nixvim
+                ];
+              };
+            };
+          }
+        ];
+      };
+
+      "thinkpad" = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        specialArgs.flake-inputs = inputs; # make current inputs available as "flake-inputs" in configuration.nix
+        modules = [
+          # Load system configuration.
+          ./hosts/thinkpad/configuration.nix
+          ./hosts/thinkpad/hardware-configuration.nix
+
+          # Apply hardware optimizations.
+          nixos-hardware.nixosModules.common-cpu-intel
+          nixos-hardware.nixosModules.common-gpu-intel
+          nixos-hardware.nixosModules.common-pc-ssd
+
+          # Load home manager module.
+          home-manager.nixosModules.home-manager
+
+          # Define actual home configuration for my user.
+          {
+            home-manager = {
+              useGlobalPkgs = true;
+              useUserPackages = true;
+
+              # If home manager overrides an existing config, keep the file with this extension.
+              backupFileExtension = "backup";
+
+              extraSpecialArgs = {inherit inputs;}; # expose flake inputs in home manager
+
+              users.johannes = {
+                imports = [
+                  ./users/johannes/thinkpad.nix
                   nix-index-database.homeModules.default
                   nixvim.homeModules.nixvim
                 ];
